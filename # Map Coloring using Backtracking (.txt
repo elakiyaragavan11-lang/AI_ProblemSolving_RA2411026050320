@@ -1,0 +1,47 @@
+# Map Coloring using Backtracking (CSP)
+
+# Adjacency graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C']
+}
+
+colors = ['Red', 'Green', 'Blue']
+
+# Function to check if color assignment is valid
+def is_safe(node, color, assignment):
+    for neighbor in graph[node]:
+        if neighbor in assignment and assignment[neighbor] == color:
+            return False
+    return True
+
+# Backtracking function
+def solve_coloring(assignment, nodes):
+    if len(assignment) == len(nodes):
+        return assignment
+
+    node = nodes[len(assignment)]
+
+    for color in colors:
+        if is_safe(node, color, assignment):
+            assignment[node] = color
+
+            result = solve_coloring(assignment, nodes)
+            if result:
+                return result
+
+            # Backtrack
+            del assignment[node]
+
+    return None
+
+
+nodes = list(graph.keys())
+solution = solve_coloring({}, nodes)
+
+# Output
+print("Map Coloring Solution:")
+for region in solution:
+    print(region, "→", solution[region])

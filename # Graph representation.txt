@@ -1,0 +1,60 @@
+# Graph representation
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D'],
+    'C': ['E'],
+    'D': ['F'],
+    'E': ['F'],
+    'F': []
+}
+
+# -------- BFS --------
+def bfs(start, goal):
+    queue = [[start]]
+    visited = set()
+
+    while queue:
+        path = queue.pop(0)
+        node = path[-1]
+
+        if node == goal:
+            return path
+
+        if node not in visited:
+            visited.add(node)
+
+            for neighbor in graph[node]:
+                new_path = list(path)
+                new_path.append(neighbor)
+                queue.append(new_path)
+
+    return None
+
+
+# -------- DFS --------
+def dfs(start, goal, path=[], visited=set()):
+    path = path + [start]
+    visited.add(start)
+
+    if start == goal:
+        return path
+
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            result = dfs(neighbor, goal, path, visited)
+            if result:
+                return result
+
+    return None
+
+
+# Run both
+start = 'A'
+goal = 'F'
+
+bfs_path = bfs(start, goal)
+dfs_path = dfs(start, goal)
+
+# Output
+print("\nBFS Path:", " → ".join(bfs_path))
+print("DFS Path:", " → ".join(dfs_path))
